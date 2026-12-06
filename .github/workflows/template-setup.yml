@@ -1,0 +1,43 @@
+name: Template setup
+
+# Chạy một lần khi repo mới được tạo từ template:
+# đổi BaseApp -> tên repo, bundle id -> com.dev.<tênrepo>, rồi xoá marker.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  setup:
+    if: github.repository != 'vanh6803/BaseRepoIOS'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check marker
+        id: marker
+        run: |
+          if [ -f .github/template-marker ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Marker đã bị xoá, repo đã được setup. Bỏ qua."
+          fi
+
+      - name: Rename project
+        if: steps.marker.outputs.run == 'true'
+        run: |
+          REPO_NAME="${GITHUB_REPOSITORY#*/}"
+          ./scripts/rename.sh "$REPO_NAME" "com.dev" "$REPO_NAME"
+          git rm -q .github/template-marker
+
+      - name: Commit
+        if: steps.marker.outputs.run == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Setup project từ template: đổi tên theo repo"
+          git push

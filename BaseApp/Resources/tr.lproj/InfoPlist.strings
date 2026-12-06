@@ -1,0 +1,7 @@
+/*
+  InfoPlist.strings (tr)
+  Bản địa hoá giá trị trong Info.plist, ví dụ:
+  "CFBundleDisplayName" = "Tên app";
+  "NSCameraUsageDescription" = "...";
+  File này cũng giúp XcodeGen khai báo ngôn ngữ (knownRegions) cho project.
+*/
