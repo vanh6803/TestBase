@@ -1,6 +1,6 @@
 ---
 paths:
-  - "BaseApp/Core/DesignSystem/**/*.swift"
+  - "TestBase/Core/DesignSystem/**/*.swift"
 ---
 
 # Design system

@@ -5,7 +5,7 @@ import Security
 final class KeychainStorage {
     private let service: String
 
-    init(service: String = Bundle.main.bundleIdentifier ?? "BaseApp") {
+    init(service: String = Bundle.main.bundleIdentifier ?? "TestBase") {
         self.service = service
     }
 

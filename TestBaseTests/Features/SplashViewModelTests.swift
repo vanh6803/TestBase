@@ -1,5 +1,5 @@
 import XCTest
-@testable import BaseApp
+@testable import TestBase
 
 @MainActor
 final class SplashViewModelTests: XCTestCase {

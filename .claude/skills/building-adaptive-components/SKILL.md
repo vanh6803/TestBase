@@ -1,11 +1,11 @@
 ---
 name: building-adaptive-components
-description: Builds and modifies BaseApp design-system components that use Liquid Glass on iOS 26+ and Material fallbacks on iOS 16–25. Use when creating or editing anything in Core/DesignSystem, adding a button, toolbar, tab bar, sheet or glass style, or when the user mentions Liquid Glass, iOS 26, glass, adaptive UI or component rules.
+description: Builds and modifies TestBase design-system components that use Liquid Glass on iOS 26+ and Material fallbacks on iOS 16–25. Use when creating or editing anything in Core/DesignSystem, adding a button, toolbar, tab bar, sheet or glass style, or when the user mentions Liquid Glass, iOS 26, glass, adaptive UI or component rules.
 ---
 
 # Building adaptive components (iOS 26 ↔ iOS 16–25)
 
-The deployment target is iOS 16.0. Components use native iOS 26 APIs when available and a clean fallback on iOS 16–25. Every `#available` lives in `BaseApp/Core/DesignSystem/Adaptive/`.
+The deployment target is iOS 16.0. Components use native iOS 26 APIs when available and a clean fallback on iOS 16–25. Every `#available` lives in `TestBase/Core/DesignSystem/Adaptive/`.
 
 ## Existing wrappers
 

@@ -1,6 +1,6 @@
 ---
 name: creating-feature-modules
-description: Scaffolds a new feature (screen + ViewModel + components + tests + route) in BaseApp following its MVVM feature-first layout. Use when the user asks to add a new screen, feature, flow or module.
+description: Scaffolds a new feature (screen + ViewModel + components + tests + route) in TestBase following its MVVM feature-first layout. Use when the user asks to add a new screen, feature, flow or module.
 ---
 
 # Creating a feature
@@ -12,13 +12,13 @@ Example feature name: `Profile`. Only create folders that are needed.
 1. **Propose the structure first** and wait for the repo owner's approval if it adds folders/files beyond the template below.
 2. Create the files:
    ```
-   BaseApp/Features/Profile/
+   TestBase/Features/Profile/
    ├── Screens/ProfileScreen.swift
    ├── ViewModels/ProfileViewModel.swift
    └── Components/            # only if the feature has its own subviews
-   BaseAppTests/Features/ProfileViewModelTests.swift
+   TestBaseTests/Features/ProfileViewModelTests.swift
    ```
-   New data: `Data/Models/`, `Data/Endpoints/`, `Data/Services/` (protocol + implementation) and `BaseAppTests/Mocks/MockXService.swift`.
+   New data: `Data/Models/`, `Data/Endpoints/`, `Data/Services/` (protocol + implementation) and `TestBaseTests/Mocks/MockXService.swift`.
 3. Add the route: a case in `AppRoute` and in `RouterConfig.view(for:)`, passing raw data only.
 4. Strings: add `profile.*` keys to `Resources/Localizable.xcstrings`.
 5. Run `xcodegen`, `./scripts/check-adaptive.sh` and the tests.
@@ -109,4 +109,4 @@ final class ProfileViewModel: ObservableObject {
 }
 ```
 
-Write tests following `.claude/rules/tests.md`; see `BaseAppTests/Features/HomeViewModelTests.swift` for an example.
+Write tests following `.claude/rules/tests.md`; see `TestBaseTests/Features/HomeViewModelTests.swift` for an example.

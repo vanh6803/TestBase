@@ -1,6 +1,6 @@
 ---
 name: reviewing-swiftui-code
-description: Reviews Swift/SwiftUI changes in BaseApp against its iOS 16 target, MVVM rules, Liquid Glass boundaries and code conventions. Use when asked to review code, a diff or a pull request, or before opening a PR.
+description: Reviews Swift/SwiftUI changes in TestBase against its iOS 16 target, MVVM rules, Liquid Glass boundaries and code conventions. Use when asked to review code, a diff or a pull request, or before opening a PR.
 ---
 
 # Reviewing SwiftUI code
@@ -35,7 +35,7 @@ Run first: `./scripts/check-adaptive.sh` and `git diff --stat`. Then go through 
 - [ ] `#Preview` present.
 
 ## 6. Tests & style
-- [ ] New/changed ViewModels have tests; mocks in `BaseAppTests/Mocks/`.
+- [ ] New/changed ViewModels have tests; mocks in `TestBaseTests/Mocks/`.
 - [ ] Follows `.claude/rules/swift-style.md` (naming, access control, MARK, comments only where necessary).
 
 Conclude with must-fix issues first, then suggestions.

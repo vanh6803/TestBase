@@ -1,4 +1,4 @@
-@testable import BaseApp
+@testable import TestBase
 
 final class MockPostService: PostServiceProtocol {
     var postsResult: Result<[Post], Error> = .success([])

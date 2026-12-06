@@ -1,7 +1,7 @@
 ---
 paths:
-  - "BaseApp/Features/**/*.swift"
-  - "BaseApp/App/**/*.swift"
+  - "TestBase/Features/**/*.swift"
+  - "TestBase/App/**/*.swift"
 ---
 
 # Screens and feature components

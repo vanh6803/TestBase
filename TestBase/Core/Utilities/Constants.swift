@@ -14,8 +14,8 @@ enum Constants {
     enum Purchase {
         /// Product ID khai báo trên App Store Connect (hoặc file .storekit khi test).
         static let productIDs: [String] = [
-            // "com.dev.baseapp.premium.monthly",
-            // "com.dev.baseapp.premium.yearly",
+            // "com.dev.testbase.premium.monthly",
+            // "com.dev.testbase.premium.yearly",
         ]
     }
 }

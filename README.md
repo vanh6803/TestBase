@@ -1,4 +1,4 @@
-# BaseRepoIOS
+# TestBase
 
 Base project iOS: **SwiftUI**, **iOS 16+**, **MVVM**, tổ chức thư mục **feature-first**, điều hướng bằng **Coordinator**. Thư viện ngoài (nếu cần) thêm bằng **Swift Package Manager**.
 
@@ -23,26 +23,26 @@ Project chưa dùng thư viện ngoài nào, nên không cần CocoaPods hay bư
 brew install xcodegen
 
 # Clone repo
-git clone https://github.com/vanh6803/BaseRepoIOS.git
-cd BaseRepoIOS
+git clone https://github.com/vanh6803/TestBase.git
+cd TestBase
 
 # Sinh project và mở Xcode
 xcodegen
-open BaseApp.xcodeproj
+open TestBase.xcodeproj
 ```
 
 Trong Xcode:
 
-1. Chọn scheme **BaseApp** và một simulator iPhone (iOS 16+).
+1. Chọn scheme **TestBase** và một simulator iPhone (iOS 16+).
 2. Bấm **Run** (`⌘R`) để chạy app, **Test** (`⌘U`) để chạy unit test.
-3. Muốn chạy trên máy thật: vào target **BaseApp** > **Signing & Capabilities**, chọn **Team** của bạn. Vì `.xcodeproj` bị sinh lại mỗi lần chạy `xcodegen`, nên ghi Team vào `project.yml` để khỏi chọn lại (xem mục [Ký app](#ký-app-signing)).
+3. Muốn chạy trên máy thật: vào target **TestBase** > **Signing & Capabilities**, chọn **Team** của bạn. Vì `.xcodeproj` bị sinh lại mỗi lần chạy `xcodegen`, nên ghi Team vào `project.yml` để khỏi chọn lại (xem mục [Ký app](#ký-app-signing)).
 
 Chạy bằng dòng lệnh (không cần mở Xcode):
 
 ```bash
 xcodebuild test \
-  -project BaseApp.xcodeproj \
-  -scheme BaseApp \
+  -project TestBase.xcodeproj \
+  -scheme TestBase \
   -destination 'platform=iOS Simulator,name=iPhone 15'
 ```
 
@@ -59,10 +59,10 @@ Thêm `DEVELOPMENT_TEAM` vào target app trong `project.yml`:
 
 ```yaml
 targets:
-  BaseApp:
+  TestBase:
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.dev.baseapp
+        PRODUCT_BUNDLE_IDENTIFIER: com.dev.testbase
         DEVELOPMENT_TEAM: ABCDE12345   # Team ID trong developer.apple.com > Membership
         CODE_SIGN_STYLE: Automatic
 ```
@@ -78,7 +78,7 @@ packages:
     from: 7.0.0
 
 targets:
-  BaseApp:
+  TestBase:
     dependencies:
       - package: Kingfisher
 ```
@@ -89,11 +89,11 @@ Có hai cách. Cách A tự động hoàn toàn, cách B dùng khi không muốn
 
 ### Cách A: GitHub "Use this template" (khuyên dùng)
 
-> Yêu cầu: repo `BaseRepoIOS` đã được bật **Settings > General > Template repository**.
+> Yêu cầu: repo `TestBase` đã được bật **Settings > General > Template repository**.
 
 1. Trên trang repo, bấm **Use this template** > **Create a new repository**, đặt tên repo mới, ví dụ `my-shop`.
 2. Workflow **Template setup** (`.github/workflows/template-setup.yml`) tự chạy trên repo mới:
-   - đổi `BaseApp` thành tên repo dạng PascalCase (`my-shop` thành `MyShop`), gồm tên thư mục, target, scheme, `@testable import`;
+   - đổi `TestBase` thành tên repo dạng PascalCase (`my-shop` thành `MyShop`), gồm tên thư mục, target, scheme, `@testable import`;
    - đổi bundle id thành `com.dev.<tên viết thường>` (`com.dev.myshop`);
    - xoá `.github/template-marker` và tự commit lên `main`.
 3. Đợi khoảng 1 phút (xem tab **Actions** của repo mới), rồi clone về:
@@ -111,7 +111,7 @@ Nếu workflow không chạy hoặc bị lỗi quyền ghi: vào **Settings > Ac
 
 ```bash
 # 1. Clone base về thư mục mới
-git clone https://github.com/vanh6803/BaseRepoIOS.git MyShop
+git clone https://github.com/vanh6803/TestBase.git MyShop
 cd MyShop
 
 # 2. Cắt liên kết với repo base, trỏ sang repo mới (tạo repo trống trên GitHub trước)
@@ -130,14 +130,14 @@ git rm .github/template-marker
 xcodegen
 open MyShop.xcodeproj
 git add -A
-git commit -m "Khởi tạo MyShop từ BaseRepoIOS"
+git commit -m "Khởi tạo MyShop từ TestBase"
 git push -u origin main
 ```
 
 `scripts/rename.sh` làm gì:
 
-- Thay `BaseApp` bằng tên mới và `com.dev.baseapp` bằng bundle id mới trong mọi file được git theo dõi (`project.yml`, file Swift, README...).
-- Đổi tên thư mục `BaseApp/` và `BaseAppTests/`.
+- Thay `TestBase` bằng tên mới và `com.dev.testbase` bằng bundle id mới trong mọi file được git theo dõi (`project.yml`, file Swift, README...).
+- Đổi tên thư mục `TestBase/` và `TestBaseTests/`.
 - Tên được chuẩn hoá thành PascalCase hợp lệ cho Swift (`my-shop` thành `MyShop`). Bỏ trống `bundle_prefix` thì dùng `com.dev`.
 - Script cần chạy trong một git repo và chỉ đổi file đã được git theo dõi, nên chạy **trước** khi thêm file mới.
 
@@ -167,13 +167,13 @@ Kiểm tra lần lượt:
 ## Cấu trúc thư mục
 
 ```
-BaseRepoIOS/
+TestBase/
 ├── project.yml                     # cấu hình XcodeGen
 ├── AGENTS.md                       # quy tắc cho coding agent (CLAUDE.md import file này)
 ├── .claude/rules/                  # quy ước theo loại file, tự nạp theo đường dẫn
 ├── .claude/skills/                 # quy trình: component adaptive, tạo feature, review
 ├── scripts/check-adaptive.sh       # kiểm tra API iOS 26 chỉ nằm trong Adaptive/
-├── BaseApp/
+├── TestBase/
 │   ├── App/
 │   │   ├── MainApp.swift           # @main, mở RootView
 │   │   ├── RootView.swift          # view gốc: NavigationStack + Coordinator, giữ ViewModel global
@@ -210,7 +210,7 @@ BaseRepoIOS/
 │   │   ├── PostDetail/                          # Screens/, ViewModels/
 │   │   └── Settings/                            # Screens/, ViewModels/
 │   └── Resources/                  # Assets.xcassets, Localizable.xcstrings, <lang>.lproj/InfoPlist.strings
-└── BaseAppTests/
+└── TestBaseTests/
     ├── Mocks/
     └── Features/
 ```
@@ -323,7 +323,7 @@ router.dismiss()                 // đóng sheet / full screen
 
 ## Thêm một feature mới
 
-1. Tạo `BaseApp/Features/<Tên>/Screens/<Tên>Screen.swift` và `BaseApp/Features/<Tên>/ViewModels/<Tên>ViewModel.swift`. View con riêng của feature đặt trong `Components/`.
+1. Tạo `TestBase/Features/<Tên>/Screens/<Tên>Screen.swift` và `TestBase/Features/<Tên>/ViewModels/<Tên>ViewModel.swift`. View con riêng của feature đặt trong `Components/`.
 2. Nếu cần dữ liệu mới: thêm Model vào `Data/Models/`, Endpoint vào `Data/Endpoints/`, Service vào `Data/Services/`.
 3. Thêm `case` vào `AppRoute` và nhánh render trong `RouterConfig.view(for:)`.
 4. Chạy lại `xcodegen`.
@@ -348,4 +348,4 @@ Hỗ trợ 25 ngôn ngữ: `en` (gốc), `fr`, `hi`, `ar_TN`, `ar_OM`, `bn`, `pt
 
 ## Đổi API
 
-Sửa `baseURL` trong `BaseApp/Core/Networking/APIConfig.swift`. Ví dụ mẫu đang dùng `jsonplaceholder.typicode.com`.
+Sửa `baseURL` trong `TestBase/Core/Networking/APIConfig.swift`. Ví dụ mẫu đang dùng `jsonplaceholder.typicode.com`.

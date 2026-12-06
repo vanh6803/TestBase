@@ -1,4 +1,4 @@
-name: BaseApp
+name: TestBase
 options:
   bundleIdPrefix: com.dev
   deploymentTarget:
@@ -13,16 +13,16 @@ settings:
     SWIFT_VERSION: 5.9
 
 targets:
-  BaseApp:
+  TestBase:
     type: application
     platform: iOS
     sources:
-      - BaseApp
+      - TestBase
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.dev.baseapp
+        PRODUCT_BUNDLE_IDENTIFIER: com.dev.testbase
         GENERATE_INFOPLIST_FILE: YES
-        INFOPLIST_KEY_CFBundleDisplayName: BaseApp
+        INFOPLIST_KEY_CFBundleDisplayName: TestBase
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
         INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
@@ -31,30 +31,30 @@ targets:
         TARGETED_DEVICE_FAMILY: "1"
         ENABLE_PREVIEWS: YES
 
-  BaseAppTests:
+  TestBaseTests:
     type: bundle.unit-test
     platform: iOS
     sources:
-      - BaseAppTests
+      - TestBaseTests
     dependencies:
-      - target: BaseApp
+      - target: TestBase
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.dev.baseapp.tests
+        PRODUCT_BUNDLE_IDENTIFIER: com.dev.testbase.tests
         GENERATE_INFOPLIST_FILE: YES
 
 schemes:
-  BaseApp:
+  TestBase:
     build:
       targets:
-        BaseApp: all
-        BaseAppTests: [test]
+        TestBase: all
+        TestBaseTests: [test]
     run:
       config: Debug
     test:
       config: Debug
       gatherCoverageData: true
       targets:
-        - BaseAppTests
+        - TestBaseTests
     archive:
       config: Release

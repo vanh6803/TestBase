@@ -21,6 +21,6 @@ enum AppLogger {
     }
 
     private static func logger(_ category: Category) -> Logger {
-        Logger(subsystem: Bundle.main.bundleIdentifier ?? "BaseApp", category: category.rawValue)
+        Logger(subsystem: Bundle.main.bundleIdentifier ?? "TestBase", category: category.rawValue)
     }
 }
